@@ -25,7 +25,7 @@
             --font-heading: 'Cormorant Garamond', serif;
             --font-body: 'DM Sans', sans-serif;
             --transition: all 0.3s ease;
-            --nav-height: 80px; /* Fixed height of navbar for JS offset */
+            --nav-height: 90px; /* Increased slightly to fit the logo comfortably */
         }
 
         /* --- RESET & BASE --- */
@@ -36,7 +36,6 @@
         }
 
         html {
-            /* Removed CSS smooth-scroll because JS handles it now to fix the bug */
             scroll-padding-top: var(--nav-height); 
         }
 
@@ -138,7 +137,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 5%;
+            padding: 0.5rem 5%; /* Reduced padding to give logo room */
             background: rgba(253, 251, 247, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -146,26 +145,19 @@
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
-        .logo {
+        /* --- LOGO STYLES --- */
+        .logo-container {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            pointer-events: none;
+            height: 100%;
+            /* pointer-events none prevents the logo from blocking clicks if it overlaps, but we want it clickable to Home */
         }
 
-        .logo-mark {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-green);
-            letter-spacing: 1px;
-        }
-
-        .logo-sub {
-            font-size: 0.7rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-light);
+        .brand-logo {
+            height: 65px; /* Adjust this value based on your actual logo's proportions */
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition);
         }
 
         .nav-links {
@@ -208,6 +200,8 @@
             padding: 0 2rem;
             position: relative;
             z-index: 1;
+            margin-top: var(--nav-height); /* Offset for fixed navbar */
+            height: calc(100vh - var(--nav-height)); /* Adjust height */
         }
 
         .hero-content {
@@ -414,15 +408,25 @@
         footer {
             background: var(--text-dark);
             color: #fff;
-            padding: 2rem 0;
+            padding: 3rem 0;
         }
 
         .footer-content {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
+            gap: 1.5rem;
+            text-align: center;
             font-size: 0.9rem;
-            opacity: 0.8;
+            opacity: 0.9;
+        }
+
+        .footer-logo {
+            height: 80px; /* Larger logo for footer */
+            width: auto;
+            /* If your logo is dark, you might need a filter to make it white for the dark footer */
+            /* filter: brightness(0) invert(1); */ 
         }
 
         /* --- ANIMATIONS --- */
@@ -482,11 +486,9 @@
             .section-title {
                 font-size: 2rem;
             }
-            
-            .footer-content {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
+
+            .brand-logo {
+                height: 50px; /* Smaller logo for mobile */
             }
         }
     </style>
@@ -495,10 +497,12 @@
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">
-            <span class="logo-mark">Pleat & Drape</span>
-            <span class="logo-sub">by Jennifer</span>
-        </div>
+        <!-- Added the Logo Container -->
+        <a href="#home" class="logo-container nav-item">
+            <!-- Ensure you upload your logo image as 'logo.png' to your GitHub repository -->
+            <img src="logo.png" alt="Pleat & Drape by Jennifer Logo" class="brand-logo">
+        </a>
+        
         <ul class="nav-links" id="navLinks">
             <li><a href="#home" class="nav-item">Home</a></li>
             <li><a href="#about" class="nav-item">Our Story</a></li>
@@ -640,6 +644,8 @@
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
+            <!-- Added Footer Logo -->
+            <img src="logo.png" alt="Pleat & Drape by Jennifer Logo" class="footer-logo">
             <p>&copy; 2024 Pleat & Drape by Jennifer. All rights reserved.</p>
             <p>Singapore</p>
         </div>
@@ -668,7 +674,7 @@
             // --- Mobile Menu Toggle ---
             const hamburger = document.getElementById('hamburger');
             const navLinks = document.getElementById('navLinks');
-            const navItems = document.querySelectorAll('.nav-item'); // Selects all nav links and CTA buttons
+            const navItems = document.querySelectorAll('.nav-item'); 
 
             hamburger.addEventListener('click', () => {
                 navLinks.classList.toggle('active');
@@ -683,12 +689,10 @@
             });
 
             // --- Custom Smooth Scroll Function ---
-            // This overrides the default anchor behavior to ensure precise offset for the fixed navbar
             navItems.forEach(item => {
                 item.addEventListener('click', function(e) {
                     const href = this.getAttribute('href');
                     
-                    // Only run for internal anchor links
                     if (href && href.startsWith('#')) {
                         e.preventDefault(); 
                         
@@ -702,25 +706,23 @@
                                 icon.classList.add('fa-bars');
                             }
 
-                            // Calculate position with offset for fixed navbar
+                            // Calculate position with offset
                             const navHeight = document.querySelector('.navbar').offsetHeight;
                             const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
                             const offsetPosition = elementPosition - navHeight;
 
-                            // Perform smooth scroll
                             window.scrollTo({
                                 top: offsetPosition,
                                 behavior: 'smooth'
                             });
 
-                            // Remove focus from the clicked link to prevent mobile menu from staying focused
                             this.blur();
                         }
                     }
                 });
             });
 
-            // --- Form Submission Handling (Prevent Default) ---
+            // --- Form Submission Handling ---
             const form = document.getElementById('enquiryForm');
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
