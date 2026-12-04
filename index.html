@@ -8,24 +8,23 @@
     <!-- Google Fonts: Cormorant Garamond & DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- CSS VARIABLES (Brand Identity) --- */
+        /* --- CSS VARIABLES (Moody & Fresh Aesthetic) --- */
         :root {
-            --primary-green: #7B8B6F;
-            --primary-green-dark: #63705A;
-            --primary-green-light: #E8EDE6;
-            --bg-ivory: #FDFBF7;
-            --bg-white: #FFFFFF;
-            --text-dark: #2C2C2C;
-            --text-light: #6B6B6B;
+            --bg-dark: #141A16; /* Deep, moody green-charcoal */
+            --bg-dark-light: #1D2520; /* Slightly lighter for cards */
+            --primary-sage: #7B8B6F; /* The exact green from the logo */
+            --primary-sage-hover: #94A688;
+            --text-light: #E8E8E8;
+            --text-muted: #A0A0A0;
             --font-heading: 'Cormorant Garamond', serif;
             --font-body: 'DM Sans', sans-serif;
-            --transition: all 0.3s ease;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             --nav-height: 80px;
             --marquee-height: 40px;
             --total-header: calc(var(--nav-height) + var(--marquee-height));
@@ -45,16 +44,16 @@
 
         body {
             font-family: var(--font-body);
-            color: var(--text-dark);
-            background-color: var(--bg-ivory);
-            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--bg-dark);
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
         }
 
         h1, h2, h3 {
             font-family: var(--font-heading);
-            font-weight: 500;
-            color: var(--text-dark);
+            font-weight: 400;
+            color: var(--text-light);
         }
 
         img {
@@ -71,42 +70,42 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 3rem;
         }
 
         .section-padding {
-            padding: 6rem 0;
-        }
-
-        .bg-white {
-            background-color: var(--bg-white);
+            padding: 8rem 0;
         }
 
         /* --- TYPOGRAPHY & UTILITIES --- */
         .section-title {
-            font-size: 2.5rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
-            color: var(--primary-green);
+            color: var(--text-light);
+            font-weight: 300;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
 
         .section-header p {
-            color: var(--text-light);
-            font-size: 1.1rem;
+            color: var(--primary-sage);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
 
         /* --- BUTTONS --- */
         .btn-primary {
             display: inline-block;
-            background-color: var(--primary-green);
-            color: #fff;
-            padding: 1rem 2.5rem;
+            background-color: var(--primary-sage);
+            color: var(--bg-dark);
+            padding: 1.2rem 3rem;
             font-size: 0.85rem;
-            letter-spacing: 1.5px;
+            font-weight: 500;
+            letter-spacing: 2px;
             text-transform: uppercase;
             border: none;
             cursor: pointer;
@@ -114,21 +113,23 @@
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-green-dark);
+            background-color: var(--primary-sage-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
         .btn-nav {
             background-color: transparent;
-            color: var(--primary-green) !important;
-            padding: 0.6rem 1.5rem;
-            border: 1px solid var(--primary-green);
+            color: var(--primary-sage) !important;
+            padding: 0.6rem 1.8rem;
+            border: 1px solid var(--primary-sage);
             border-radius: 2px;
             transition: var(--transition);
         }
 
         .btn-nav:hover {
-            background-color: var(--primary-green);
-            color: #fff !important;
+            background-color: var(--primary-sage);
+            color: var(--bg-dark) !important;
         }
 
         /* --- HEADER (NAV + MARQUEE) --- */
@@ -137,8 +138,9 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: var(--bg-ivory);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(20, 26, 22, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         /* --- NAVBAR --- */
@@ -148,7 +150,6 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 5%;
-            background: transparent;
         }
 
         .logo-container {
@@ -160,18 +161,19 @@
         .brand-name-text {
             font-family: var(--font-heading);
             font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--primary-green);
+            font-weight: 500;
+            color: var(--primary-sage);
             line-height: 1;
+            letter-spacing: 1px;
         }
         
         .brand-sub-text {
             display: block;
             font-family: var(--font-body);
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-light);
+            letter-spacing: 4px;
+            color: var(--text-muted);
             margin-top: 4px;
         }
 
@@ -184,39 +186,42 @@
 
         .nav-links a {
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 400;
             transition: var(--transition);
             cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .nav-links a:not(.btn-nav):hover {
-            color: var(--primary-green);
+            color: var(--primary-sage);
         }
 
         .hamburger {
             display: none;
             cursor: pointer;
             font-size: 1.5rem;
-            color: var(--primary-green);
+            color: var(--primary-sage);
         }
 
         /* --- THE DIGITAL BOARD (MARQUEE) --- */
         .digital-board {
             height: var(--marquee-height);
-            background-color: var(--primary-green);
-            color: #fff;
+            background-color: var(--primary-sage);
+            color: var(--bg-dark);
             display: flex;
             align-items: center;
             overflow: hidden;
             white-space: nowrap;
-            font-size: 0.75rem;
-            letter-spacing: 2px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
             text-transform: uppercase;
         }
 
         .marquee-content {
             display: flex;
-            animation: scroll 30s linear infinite;
+            animation: scroll 35s linear infinite;
         }
 
         .marquee-content span {
@@ -226,9 +231,10 @@
         }
         
         .marquee-content span::after {
-            content: "•";
+            content: "✦";
             margin-left: 2rem;
-            opacity: 0.5;
+            font-size: 0.6rem;
+            opacity: 0.7;
         }
 
         @keyframes scroll {
@@ -238,7 +244,8 @@
 
         /* --- HERO SECTION --- */
         .hero {
-            background: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.85)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            /* Using a moody dark overlay over a beautiful drape image */
+            background: linear-gradient(rgba(20, 26, 22, 0.7), rgba(20, 26, 22, 0.9)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -249,28 +256,31 @@
         }
 
         .hero-content {
-            max-width: 800px;
+            max-width: 900px;
         }
 
         .hero-content h1 {
-            font-size: 4.5rem;
+            font-size: 5.5rem;
             margin-bottom: 1.5rem;
-            color: var(--primary-green);
+            color: var(--text-light);
+            line-height: 1.1;
+            letter-spacing: -1px;
         }
 
         .hero-content p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            color: var(--text-dark);
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            color: var(--text-muted);
             font-weight: 300;
+            font-style: italic;
         }
 
         /* --- ABOUT SECTION --- */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 6rem;
             align-items: center;
         }
 
@@ -278,13 +288,15 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 2px;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); 
         }
 
         .about-text p {
             margin-bottom: 1.5rem;
-            color: var(--text-light);
-            font-size: 1rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
         }
 
         /* --- DEDICATED LOGO IN ABOUT SECTION --- */
@@ -295,70 +307,91 @@
         }
 
         .about-logo {
-            height: 80px; /* Adjust size here */
+            height: 100px; 
             width: auto;
             object-fit: contain;
-            mix-blend-mode: multiply; /* Blends white JPG background into the page */
+            border-radius: 50%;
+            border: 2px solid var(--primary-sage);
+            padding: 5px;
+            background: var(--bg-dark-light);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
         /* --- SERVICES SECTION --- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
         }
 
         .service-card {
-            background: var(--bg-ivory);
-            border-radius: 2px;
+            background: var(--bg-dark-light);
+            border-radius: 4px;
             overflow: hidden;
             transition: var(--transition);
-            border: 1px solid rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.03);
         }
 
         .service-card:hover {
-            border-color: var(--primary-green-light);
+            border-color: var(--primary-sage);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
         .card-image {
-            height: 400px;
+            height: 420px;
             overflow: hidden;
+            position: relative;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, var(--bg-dark-light), transparent);
         }
 
         .card-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            transition: transform 0.8s ease;
         }
 
         .service-card:hover .card-image img {
-            transform: scale(1.03);
+            transform: scale(1.05);
         }
 
         .card-content {
-            padding: 2rem;
+            padding: 2.5rem;
             text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-top: -30px; /* Pulls text up over the gradient */
         }
 
         .card-content h3 {
-            font-size: 1.6rem;
+            font-size: 2rem;
             margin-bottom: 1rem;
-            color: var(--text-dark);
+            color: var(--text-light);
         }
 
         .card-content p {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         .card-link {
-            color: var(--primary-green);
+            color: var(--primary-sage);
             font-weight: 500;
             font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -376,7 +409,7 @@
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
         }
 
         .gallery-item {
@@ -387,40 +420,55 @@
         .gallery-image-wrapper {
             overflow: hidden;
             aspect-ratio: 3/4;
-            border-radius: 2px;
-            margin-bottom: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .gallery-image-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            transition: transform 0.8s ease;
+            filter: brightness(0.85); /* Slight moody dim */
         }
 
         .gallery-item:hover .gallery-image-wrapper img {
-            transform: scale(1.03);
+            transform: scale(1.04);
+            filter: brightness(1);
         }
 
         .gallery-label {
             text-align: center;
             font-size: 0.85rem;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--primary-green);
+            color: var(--primary-sage);
             font-weight: 500;
+            position: relative;
+        }
+
+        .gallery-label::after {
+            content: "";
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--primary-sage);
+            margin: 8px auto 0;
+            opacity: 0.5;
         }
 
         /* --- CONTACT SECTION --- */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5rem;
+            gap: 6rem;
         }
 
         .contact-info p {
-            color: var(--text-light);
-            margin-bottom: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
         }
 
         .contact-links {
@@ -433,19 +481,21 @@
             display: inline-flex;
             align-items: center;
             gap: 1rem;
-            padding: 0.8rem 1.5rem;
-            border: 1px solid var(--primary-green);
-            color: var(--primary-green);
-            font-size: 0.85rem;
+            padding: 1rem 1.8rem;
+            border: 1px solid rgba(123, 139, 111, 0.3);
+            color: var(--primary-sage);
+            font-size: 0.9rem;
             font-weight: 500;
             transition: var(--transition);
-            border-radius: 2px;
+            border-radius: 4px;
             width: fit-content;
+            background: transparent;
         }
 
         .social-btn:hover {
-            background: var(--primary-green);
-            color: #fff;
+            background: var(--primary-sage);
+            color: var(--bg-dark);
+            border-color: var(--primary-sage);
         }
 
         .form-group {
@@ -455,33 +505,37 @@
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
-            font-size: 0.85rem;
-            color: var(--text-dark);
+            font-size: 0.8rem;
+            color: var(--primary-sage);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 1rem;
-            border: 1px solid rgba(0,0,0,0.1);
-            border-radius: 2px;
+            padding: 1.2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
             font-family: var(--font-body);
             font-size: 0.95rem;
-            background: var(--bg-ivory);
+            background: var(--bg-dark-light);
+            color: var(--text-light);
             transition: border-color 0.3s ease;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--primary-green);
+            border-color: var(--primary-sage);
         }
 
         /* --- FOOTER --- */
         footer {
-            background: var(--primary-green-dark);
-            color: #fff;
-            padding: 2rem 0;
+            background: #0D110E; /* Even darker for footer */
+            color: var(--text-muted);
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
         .footer-content {
@@ -489,17 +543,17 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 0.5rem;
+            gap: 1rem;
             text-align: center;
             font-size: 0.85rem;
-            opacity: 0.9;
+            letter-spacing: 1px;
         }
 
         /* --- ANIMATIONS --- */
         .fade-in {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
         }
 
         .fade-in.appear {
@@ -518,21 +572,22 @@
             top: var(--total-header);
             left: 0;
             width: 100%;
-            background-color: var(--bg-ivory);
+            background-color: var(--bg-dark);
             padding: 2rem;
-            box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
             z-index: 999;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         /* --- RESPONSIVE DESIGN --- */
         @media (max-width: 900px) {
             .about-grid, .contact-grid {
                 grid-template-columns: 1fr;
-                gap: 3rem;
+                gap: 4rem;
             }
             
             .hero-content h1 {
-                font-size: 3rem;
+                font-size: 3.5rem;
             }
             
             .about-image {
@@ -550,11 +605,15 @@
             }
             
             .section-title {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
 
             .brand-name-text {
                 font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 0 1.5rem;
             }
         }
     </style>
@@ -630,11 +689,11 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services section-padding bg-white">
+    <section id="services" class="services section-padding">
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">Our Services</h2>
-                <p>Tailored draping experiences for every occasion.</p>
+                <p>Tailored draping experiences</p>
             </div>
             
             <div class="services-grid">
@@ -665,7 +724,7 @@
                         <img src="https://images.unsplash.com/photo-1599362913481-291886dfc587?q=80&w=800&auto=format&fit=crop" alt="Event Draping">
                     </div>
                     <div class="card-content">
-                        <h3>Event & Bridesmaid Draping</h3>
+                        <h3>Event & Bridesmaid</h3>
                         <p>Group draping services for bridesmaids and family, ensuring a cohesive and beautiful look for the entire party.</p>
                         <a href="#contact" class="card-link nav-item">Enquire Now <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -679,7 +738,7 @@
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">The Portfolio</h2>
-                <p>A glimpse into our recent work.</p>
+                <p>A glimpse into our recent work</p>
             </div>
             
             <div class="gallery-grid">
@@ -715,7 +774,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section-padding bg-white">
+    <section id="contact" class="contact section-padding">
         <div class="container contact-grid">
             <div class="contact-info fade-in">
                 <h2 class="section-title">Let's Create Something Beautiful</h2>
