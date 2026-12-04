@@ -157,17 +157,9 @@
             gap: 1rem;
         }
 
-        /* Logo CSS updated to blend JPG seamlessly */
-        .brand-logo {
-            height: 55px;
-            width: auto;
-            object-fit: contain;
-            mix-blend-mode: multiply; /* Makes white background of JPG invisible */
-        }
-
         .brand-name-text {
             font-family: var(--font-heading);
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: 600;
             color: var(--primary-green);
             line-height: 1;
@@ -176,7 +168,7 @@
         .brand-sub-text {
             display: block;
             font-family: var(--font-body);
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--text-light);
@@ -293,6 +285,20 @@
             margin-bottom: 1.5rem;
             color: var(--text-light);
             font-size: 1rem;
+        }
+
+        /* --- DEDICATED LOGO IN ABOUT SECTION --- */
+        .about-logo-wrapper {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .about-logo {
+            height: 80px; /* Adjust size here */
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply; /* Blends white JPG background into the page */
         }
 
         /* --- SERVICES SECTION --- */
@@ -475,7 +481,7 @@
         footer {
             background: var(--primary-green-dark);
             color: #fff;
-            padding: 3rem 0;
+            padding: 2rem 0;
         }
 
         .footer-content {
@@ -483,17 +489,10 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 1rem;
+            gap: 0.5rem;
             text-align: center;
             font-size: 0.85rem;
             opacity: 0.9;
-        }
-
-        .footer-logo {
-            height: 60px;
-            width: auto;
-            mix-blend-mode: screen; /* Makes dark/white backgrounds blend on dark footer */
-            /* If your logo is dark, you might need filter: brightness(0) invert(1); */
         }
 
         /* --- ANIMATIONS --- */
@@ -555,11 +554,7 @@
             }
 
             .brand-name-text {
-                font-size: 1.2rem;
-            }
-
-            .brand-logo {
-                height: 40px;
+                font-size: 1.4rem;
             }
         }
     </style>
@@ -570,8 +565,6 @@
     <div class="header-wrapper">
         <nav class="navbar">
             <a href="#home" class="logo-container nav-item">
-                <!-- Updated to Logo.jpg -->
-                <img src="Logo.jpg" alt="Pleat & Drape Logo" class="brand-logo">
                 <div class="brand-text-wrapper">
                     <span class="brand-name-text">Pleat & Drape</span>
                     <span class="brand-sub-text">by Jennifer</span>
@@ -590,7 +583,7 @@
             </div>
         </nav>
 
-        <!-- THE DIGITAL BOARD (Consistent left-to-right scroll) -->
+        <!-- THE DIGITAL BOARD -->
         <div class="digital-board">
             <div class="marquee-content">
                 <span>Pleat & Drape by Jennifer</span>
@@ -624,6 +617,11 @@
                 <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1000&auto=format&fit=crop" alt="Saree pleating detail">
             </div>
             <div class="about-text fade-in delay-1">
+                <!-- Logo placed here -->
+                <div class="about-logo-wrapper">
+                    <img src="Logo.jpg" alt="Pleat & Drape by Jennifer Logo" class="about-logo">
+                </div>
+                
                 <h2 class="section-title">Our Philosophy</h2>
                 <p>Welcome to Pleat & Drape by Jennifer. We believe that a saree is more than just an outfit; it is a work of art.</p>
                 <p>Our passion lies in creating the perfect <em>Fluff-ed Kosuvam</em> aesthetic, ensuring every pleat falls flawlessly and every drape tells your unique story. Whether you are a bride on your special day or a guest celebrating love, we bring meticulous attention to detail to every fold.</p>
@@ -760,8 +758,6 @@
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <!-- Updated to Logo.jpg -->
-            <img src="Logo.jpg" alt="Pleat & Drape by Jennifer Logo" class="footer-logo">
             <p>&copy; 2024 Pleat & Drape by Jennifer. All rights reserved.</p>
             <p>Singapore</p>
         </div>
