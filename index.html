@@ -18,6 +18,7 @@
         :root {
             --primary-green: #7B8B6F;
             --primary-green-dark: #63705A;
+            --primary-green-light: #E8EDE6; /* Very soft green for backgrounds */
             --bg-ivory: #FDFBF7;
             --bg-white: #FFFFFF;
             --text-dark: #2C2C2C;
@@ -25,7 +26,9 @@
             --font-heading: 'Cormorant Garamond', serif;
             --font-body: 'DM Sans', sans-serif;
             --transition: all 0.3s ease;
-            --nav-height: 90px;
+            --nav-height: 80px;
+            --marquee-height: 40px;
+            --total-header: calc(var(--nav-height) + var(--marquee-height));
         }
 
         /* --- RESET & BASE --- */
@@ -36,13 +39,14 @@
         }
 
         html {
-            scroll-padding-top: var(--nav-height); 
+            scroll-padding-top: var(--total-header); 
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: var(--font-body);
             color: var(--text-dark);
-            background-color: var(--bg-white);
+            background-color: var(--bg-ivory); /* Changed to ivory for a softer feel */
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
@@ -74,8 +78,8 @@
             padding: 6rem 0;
         }
 
-        .bg-ivory {
-            background-color: var(--bg-ivory);
+        .bg-white {
+            background-color: var(--bg-white);
         }
 
         /* --- TYPOGRAPHY & UTILITIES --- */
@@ -101,14 +105,12 @@
             background-color: var(--primary-green);
             color: #fff;
             padding: 1rem 2.5rem;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             border: none;
             cursor: pointer;
             transition: var(--transition);
-            position: relative;
-            z-index: 2; 
         }
 
         .btn-primary:hover {
@@ -116,62 +118,63 @@
         }
 
         .btn-nav {
-            background-color: var(--primary-green);
-            color: #fff !important;
+            background-color: transparent;
+            color: var(--primary-green) !important;
             padding: 0.6rem 1.5rem;
-            border-radius: 4px;
-            display: inline-block;
+            border: 1px solid var(--primary-green);
+            border-radius: 2px;
             transition: var(--transition);
         }
 
         .btn-nav:hover {
-            background-color: var(--primary-green-dark);
+            background-color: var(--primary-green);
+            color: #fff !important;
         }
 
-        /* --- NAVBAR (Digital Board) --- */
-        .navbar {
+        /* --- HEADER (NAV + MARQUEE) --- */
+        .header-wrapper {
             position: fixed;
             top: 0;
             width: 100%;
+            z-index: 1000;
+            background: var(--bg-ivory);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
             height: var(--nav-height);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.5rem 5%;
-            background: var(--bg-ivory); /* Solid background for the board */
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            z-index: 1000;
+            padding: 0 5%;
+            background: transparent;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1rem;
         }
 
-        /* The actual image */
         .brand-logo {
-            height: 60px;
+            height: 50px;
             width: auto;
             object-fit: contain;
-            border-radius: 50%; /* Makes the logo look circular if it's square */
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
-        /* The brand name text next to the logo */
         .brand-name-text {
             font-family: var(--font-heading);
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: 600;
             color: var(--primary-green);
-            line-height: 1.1;
-            letter-spacing: 1px;
+            line-height: 1;
         }
         
         .brand-sub-text {
             display: block;
             font-family: var(--font-body);
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--text-light);
@@ -186,14 +189,13 @@
         }
 
         .nav-links a {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             transition: var(--transition);
-            padding: 0.5rem 0;
             cursor: pointer;
         }
 
-        .nav-links a:hover {
+        .nav-links a:not(.btn-nav):hover {
             color: var(--primary-green);
         }
 
@@ -201,47 +203,72 @@
             display: none;
             cursor: pointer;
             font-size: 1.5rem;
-            z-index: 1002;
-            padding: 0.5rem;
+            color: var(--primary-green);
         }
 
-        /* --- HERO SECTION (FIXED & ENLARGED) --- */
+        /* --- THE DIGITAL BOARD (MARQUEE) --- */
+        .digital-board {
+            height: var(--marquee-height);
+            background-color: var(--primary-green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scroll 25s linear infinite;
+        }
+
+        .marquee-content span {
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .marquee-content span::after {
+            content: "•";
+            margin-left: 2rem;
+            opacity: 0.5;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Scrolls half the width to loop seamlessly */
+        }
+
+        /* --- HERO SECTION --- */
         .hero {
-            /* Added a beautiful, larger saree image with a dark elegant overlay */
-            background: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), url('https://images.unsplash.com/photo-1599362913481-291886dfc587?q=80&w=2560&auto=format&fit=crop') center/cover no-repeat;
-            
+            background: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.85)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            
-            /* Fills the screen minus the navbar */
-            margin-top: var(--nav-height);
-            height: calc(100vh - var(--nav-height));
+            margin-top: var(--total-header);
+            height: calc(100vh - var(--total-header));
             padding: 0 2rem;
-            position: relative;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            margin: 0 auto;
+            max-width: 800px;
         }
 
         .hero-content h1 {
-            font-size: 5rem; /* Made bigger */
+            font-size: 4.5rem;
             margin-bottom: 1.5rem;
-            line-height: 1.1;
-            color: #ffffff; /* White text to stand out against the dark image */
-            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            color: var(--primary-green); /* Elegant green header */
         }
 
         .hero-content p {
-            font-size: 1.3rem;
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            color: #f0f0f0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-dark);
             font-weight: 300;
         }
 
@@ -257,37 +284,36 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 2px;
         }
 
         .about-text p {
             margin-bottom: 1.5rem;
             color: var(--text-light);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         /* --- SERVICES SECTION --- */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            gap: 2rem;
         }
 
         .service-card {
-            background: var(--bg-white);
-            border-radius: 4px;
+            background: var(--bg-ivory);
+            border-radius: 2px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
             transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
         }
 
         .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            border-color: var(--primary-green-light);
         }
 
         .card-image {
-            height: 350px;
+            height: 400px;
             overflow: hidden;
         }
 
@@ -295,38 +321,39 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
         }
 
         .service-card:hover .card-image img {
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .card-content {
             padding: 2rem;
+            text-align: center;
         }
 
         .card-content h3 {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             margin-bottom: 1rem;
+            color: var(--text-dark);
         }
 
         .card-content p {
             color: var(--text-light);
             margin-bottom: 1.5rem;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .card-link {
             color: var(--primary-green);
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            cursor: pointer;
         }
 
         .card-link i {
@@ -340,25 +367,41 @@
         /* --- GALLERY SECTION --- */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
         }
 
         .gallery-item {
-            overflow: hidden;
-            aspect-ratio: 3/4;
-            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
         }
 
-        .gallery-item img {
+        .gallery-image-wrapper {
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-image-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.05);
+        .gallery-item:hover .gallery-image-wrapper img {
+            transform: scale(1.03);
+        }
+
+        /* New Label under Portfolio Images */
+        .gallery-label {
+            text-align: center;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-green);
+            font-weight: 500;
         }
 
         /* --- CONTACT SECTION --- */
@@ -383,14 +426,14 @@
             display: inline-flex;
             align-items: center;
             gap: 1rem;
-            padding: 1rem 1.5rem;
+            padding: 0.8rem 1.5rem;
             border: 1px solid var(--primary-green);
             color: var(--primary-green);
+            font-size: 0.85rem;
             font-weight: 500;
             transition: var(--transition);
-            border-radius: 4px;
+            border-radius: 2px;
             width: fit-content;
-            cursor: pointer;
         }
 
         .social-btn:hover {
@@ -405,7 +448,7 @@
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-dark);
         }
 
@@ -413,11 +456,11 @@
         .form-group textarea {
             width: 100%;
             padding: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 2px;
             font-family: var(--font-body);
-            font-size: 1rem;
-            background: var(--bg-white);
+            font-size: 0.95rem;
+            background: var(--bg-ivory);
             transition: border-color 0.3s ease;
         }
 
@@ -429,7 +472,7 @@
 
         /* --- FOOTER --- */
         footer {
-            background: var(--text-dark);
+            background: var(--primary-green-dark);
             color: #fff;
             padding: 3rem 0;
         }
@@ -439,22 +482,22 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1rem;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             opacity: 0.9;
         }
 
         .footer-logo {
-            height: 80px;
+            height: 60px;
             width: auto;
-            border-radius: 50%;
+            filter: brightness(0) invert(1); /* Makes the logo white for the dark footer */
         }
 
         /* --- ANIMATIONS --- */
         .fade-in {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(20px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
@@ -466,17 +509,17 @@
         .delay-1 { transition-delay: 0.2s; }
         .delay-2 { transition-delay: 0.4s; }
 
-        /* --- MOBILE MENU STATE CLASS --- */
+        /* --- MOBILE MENU --- */
         .nav-links.active {
             display: flex;
             flex-direction: column;
             position: absolute;
-            top: var(--nav-height);
+            top: var(--total-header);
             left: 0;
             width: 100%;
             background-color: var(--bg-ivory);
             padding: 2rem;
-            box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 10px rgba(0,0,0,0.05);
             z-index: 999;
         }
 
@@ -488,7 +531,7 @@
             }
             
             .hero-content h1 {
-                font-size: 3.5rem;
+                font-size: 3rem;
             }
             
             .about-image {
@@ -510,40 +553,58 @@
             }
 
             .brand-name-text {
-                font-size: 1.4rem;
+                font-size: 1.2rem;
             }
 
             .brand-logo {
-                height: 45px;
+                height: 40px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation (Digital Board) -->
-    <nav class="navbar">
-        <a href="#home" class="logo-container nav-item">
-            <!-- Replace 'logo.png' with your actual logo filename if different -->
-            <img src="logo.png" alt="Pleat & Drape Logo" class="brand-logo">
-            <!-- Added Brand Name Text next to the logo -->
-            <div class="brand-text-wrapper">
-                <span class="brand-name-text">Pleat & Drape</span>
-                <span class="brand-sub-text">by Jennifer</span>
+    <!-- Header Wrapper (Nav + Digital Board) -->
+    <div class="header-wrapper">
+        <nav class="navbar">
+            <a href="#home" class="logo-container nav-item">
+                <!-- Replace 'logo.png' with your actual logo filename -->
+                <img src="logo.png" alt="Pleat & Drape Logo" class="brand-logo">
+                <div class="brand-text-wrapper">
+                    <span class="brand-name-text">Pleat & Drape</span>
+                    <span class="brand-sub-text">by Jennifer</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-item">Home</a></li>
+                <li><a href="#about" class="nav-item">Our Story</a></li>
+                <li><a href="#services" class="nav-item">Services</a></li>
+                <li><a href="#gallery" class="nav-item">Portfolio</a></li>
+                <li><a href="#contact" class="btn-nav nav-item">Enquire</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
             </div>
-        </a>
-        
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" class="nav-item">Home</a></li>
-            <li><a href="#about" class="nav-item">Our Story</a></li>
-            <li><a href="#services" class="nav-item">Services</a></li>
-            <li><a href="#gallery" class="nav-item">Portfolio</a></li>
-            <li><a href="#contact" class="btn-nav nav-item">Enquire</a></li>
-        </ul>
-        <div class="hamburger" id="hamburger">
-            <i class="fas fa-bars"></i>
+        </nav>
+
+        <!-- THE DIGITAL BOARD (Consistent left-to-right scroll) -->
+        <div class="digital-board">
+            <div class="marquee-content">
+                <span>Pleat & Drape by Jennifer</span>
+                <span>Bespoke Saree Draping</span>
+                <span>Bridal Aesthetics</span>
+                <span>Fluff-ed Kosuvam Style</span>
+                <span>Singapore</span>
+                <!-- Duplicated for seamless looping -->
+                <span>Pleat & Drape by Jennifer</span>
+                <span>Bespoke Saree Draping</span>
+                <span>Bridal Aesthetics</span>
+                <span>Fluff-ed Kosuvam Style</span>
+                <span>Singapore</span>
+            </div>
         </div>
-    </nav>
+    </div>
 
     <!-- Hero Section -->
     <header id="home" class="hero">
@@ -558,7 +619,8 @@
     <section id="about" class="about section-padding">
         <div class="container about-grid">
             <div class="about-image fade-in">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1000&auto=format&fit=crop" alt="Saree pleating detail">
+                <!-- Fixed Working Image -->
+                <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1000&auto=format&fit=crop" alt="Saree pleating detail">
             </div>
             <div class="about-text fade-in delay-1">
                 <h2 class="section-title">Our Philosophy</h2>
@@ -569,7 +631,7 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services section-padding bg-ivory">
+    <section id="services" class="services section-padding bg-white">
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">Our Services</h2>
@@ -577,6 +639,7 @@
             </div>
             
             <div class="services-grid">
+                <!-- Fixed Working Image -->
                 <div class="service-card fade-in">
                     <div class="card-image">
                         <img src="https://images.unsplash.com/photo-1583391733958-8d4b5c9d3bce?q=80&w=800&auto=format&fit=crop" alt="Bridal Draping">
@@ -588,9 +651,10 @@
                     </div>
                 </div>
 
+                <!-- Fixed Working Image -->
                 <div class="service-card fade-in delay-1">
                     <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop" alt="Pre-Pleated Sarees">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop" alt="Pre-Pleated Sarees">
                     </div>
                     <div class="card-content">
                         <h3>Pre-Pleated Sarees</h3>
@@ -599,9 +663,10 @@
                     </div>
                 </div>
 
+                <!-- Fixed Working Image -->
                 <div class="service-card fade-in delay-2">
                     <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1601618041119-6f6e7b5b8b8b?q=80&w=800&auto=format&fit=crop" alt="Event Draping">
+                        <img src="https://images.unsplash.com/photo-1599362913481-291886dfc587?q=80&w=800&auto=format&fit=crop" alt="Event Draping">
                     </div>
                     <div class="card-content">
                         <h3>Event & Bridesmaid Draping</h3>
@@ -622,16 +687,43 @@
             </div>
             
             <div class="gallery-grid">
-                <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1599362913481-291886dfc587?q=80&w=600&auto=format&fit=crop" alt="Saree Drape 1"></div>
-                <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop" alt="Saree Drape 2"></div>
-                <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1583391733958-8d4b5c9d3bce?q=80&w=600&auto=format&fit=crop" alt="Saree Drape 3"></div>
-                <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=600&auto=format&fit=crop" alt="Saree Drape 4"></div>
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item fade-in">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599362913481-291886dfc587?q=80&w=600&auto=format&fit=crop" alt="Wedding Drape">
+                    </div>
+                    <div class="gallery-label">Traditional Wedding</div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item fade-in delay-1">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop" alt="Bridal Portrait">
+                    </div>
+                    <div class="gallery-label">Bridal Portrait</div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item fade-in delay-2">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1583391733958-8d4b5c9d3bce?q=80&w=600&auto=format&fit=crop" alt="Engagement Ceremony">
+                    </div>
+                    <div class="gallery-label">Engagement Ceremony</div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item fade-in">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=600&auto=format&fit=crop" alt="Reception Look">
+                    </div>
+                    <div class="gallery-label">Reception Look</div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section-padding bg-ivory">
+    <section id="contact" class="contact section-padding bg-white">
         <div class="container contact-grid">
             <div class="contact-info fade-in">
                 <h2 class="section-title">Let's Create Something Beautiful</h2>
@@ -735,10 +827,12 @@
                                 icon.classList.add('fa-bars');
                             }
 
-                            // Calculate position with offset
-                            const navHeight = document.querySelector('.navbar').offsetHeight;
+                            // Calculate position with offset for the entire header (nav + marquee)
+                            const headerWrapper = document.querySelector('.header-wrapper');
+                            const headerHeight = headerWrapper.offsetHeight;
+                            
                             const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-                            const offsetPosition = elementPosition - navHeight;
+                            const offsetPosition = elementPosition - headerHeight;
 
                             window.scrollTo({
                                 top: offsetPosition,
